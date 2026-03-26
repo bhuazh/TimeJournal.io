@@ -1,0 +1,394 @@
+[
+  {
+    "objectID": "notes/2026/2026-03-22/index.html",
+    "href": "notes/2026/2026-03-22/index.html",
+    "title": "2026-03-22 复盘",
+    "section": "",
+    "text": "…"
+  },
+  {
+    "objectID": "notes/2026/2026-03-22/index.html#今日概览",
+    "href": "notes/2026/2026-03-22/index.html#今日概览",
+    "title": "2026-03-22 复盘",
+    "section": "",
+    "text": "…"
+  },
+  {
+    "objectID": "notes/2026/2026-03-22/index.html#交易记录",
+    "href": "notes/2026/2026-03-22/index.html#交易记录",
+    "title": "2026-03-22 复盘",
+    "section": "交易记录",
+    "text": "交易记录\n\nfrom pathlib import Path\nimport pandas as pd\n\nfrom tradingpad.data.trades import get_daily_trades\n\ndef find_db(start: Path) -&gt; Path:\n    for p in [start, *start.parents]:\n        candidate = p / \"data\" / \"trading.db\"\n        if candidate.exists():\n            return candidate\n    raise FileNotFoundError(\"data/trading.db not found from current page path\")\n\nDB = find_db(Path.cwd())\ntrades = get_daily_trades(\"2026-03-22\", db_path=DB, limit=2000)\n\nif not trades:\n    print(\"当日无成交记录\")\nelse:\n    df = pd.DataFrame(trades)\n    cols = [\n        \"time\",\n        \"platform\",\n        \"account_login\",\n        \"symbol\",\n        \"type\",\n        \"entry\",\n        \"volume\",\n        \"price\",\n        \"profit\",\n        \"commission\",\n    ]\n    df[cols]"
+  },
+  {
+    "objectID": "notes/2026/2026-03-22/index.html#笔记",
+    "href": "notes/2026/2026-03-22/index.html#笔记",
+    "title": "2026-03-22 复盘",
+    "section": "笔记",
+    "text": "笔记\n…"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html",
+    "href": "notes/2026/2026-03-20/index.html",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "",
+    "text": "震荡日不怕慢，怕的是不承认慢。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html#标题",
+    "href": "notes/2026/2026-03-20/index.html#标题",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "",
+    "text": "震荡日不怕慢，怕的是不承认慢。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html#正文",
+    "href": "notes/2026/2026-03-20/index.html#正文",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "正文",
+    "text": "正文\n多数品种波动偏窄，有质量机会集中在两个时间窗。上午第一次下破未跟随，第二次回踩才是更优入场。下午进入混乱区间后，主动降频提升了净值稳定性。\n\n分时记录\n\n09:35 观察冲高回落，不追。\n10:10 第二次上冲失败，等待确认。\n10:40 区间下沿反转，小仓位试错。\n13:20 波动收窄，不预测。\n14:05 假突破触发，执行止损。\n14:50 达到计划，停止交易。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html#表格",
+    "href": "notes/2026/2026-03-20/index.html#表格",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "表格",
+    "text": "表格\n\n\n\n时间段\n交易次数\n胜率\n净收益(R)\n\n\n\n\n上午\n3\n66.7%\n1.2\n\n\n下午\n2\n50.0%\n0.3\n\n\n合计\n5\n60.0%\n1.5"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html#图片",
+    "href": "notes/2026/2026-03-20/index.html#图片",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "图片",
+    "text": "图片\n\n\n\n执行流程图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-20/index.html#清单",
+    "href": "notes/2026/2026-03-20/index.html#清单",
+    "title": "2026-03-20 日志：震荡日的耐心",
+    "section": "清单",
+    "text": "清单\n\n入场前检查结构\n固定止损\n收盘复盘\n回放下午假突破"
+  },
+  {
+    "objectID": "notes/2026/2026-03-18/index.html",
+    "href": "notes/2026/2026-03-18/index.html",
+    "title": "2026-03-18 交易日志：反转信号日",
+    "section": "",
+    "text": "反转日里，重要的是确认失败，而不是猜顶抄底。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-18/index.html#标题",
+    "href": "notes/2026/2026-03-18/index.html#标题",
+    "title": "2026-03-18 交易日志：反转信号日",
+    "section": "",
+    "text": "反转日里，重要的是确认失败，而不是猜顶抄底。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-18/index.html#正文",
+    "href": "notes/2026/2026-03-18/index.html#正文",
+    "title": "2026-03-18 交易日志：反转信号日",
+    "section": "正文",
+    "text": "正文\n早盘连续上冲后快速回落，买盘衰减明显。第三次回落击穿前低后，空头结构成立。午后加速后第一次反弹未站稳关键位，给出最清晰的二次入场。\n\n触发条件\n\n结构位明确。\n风险报酬至少 1:1.5。\n止损位可解释。\n进场后不扩大止损。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-18/index.html#表格",
+    "href": "notes/2026/2026-03-18/index.html#表格",
+    "title": "2026-03-18 交易日志：反转信号日",
+    "section": "表格",
+    "text": "表格\n\n\n\n符合规则项\n命中率\n\n\n\n\n结构确认后入场\n80%\n\n\n固定止损\n100%\n\n\n到点减仓\n60%\n\n\n尾盘停止交易\n100%"
+  },
+  {
+    "objectID": "notes/2026/2026-03-18/index.html#图片",
+    "href": "notes/2026/2026-03-18/index.html#图片",
+    "title": "2026-03-18 交易日志：反转信号日",
+    "section": "图片",
+    "text": "图片\n\n\n\n市场结构示意图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-16/index.html",
+    "href": "notes/2026/2026-03-16/index.html",
+    "title": "2026-03-16 复盘：趋势日里的风险管理",
+    "section": "",
+    "text": "趋势日不缺利润，缺的是把利润带回来的能力。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-16/index.html#标题",
+    "href": "notes/2026/2026-03-16/index.html#标题",
+    "title": "2026-03-16 复盘：趋势日里的风险管理",
+    "section": "",
+    "text": "趋势日不缺利润，缺的是把利润带回来的能力。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-16/index.html#正文",
+    "href": "notes/2026/2026-03-16/index.html#正文",
+    "title": "2026-03-16 复盘：趋势日里的风险管理",
+    "section": "正文",
+    "text": "正文\n今天属于标准趋势推进，早盘突破后回撤较浅。连续盈利后容易过度自信，中午前后两笔加仓偏激进，导致回撤放大。下午改成“回撤结构完成后加仓”，曲线明显平滑。\n\n长段落（测试两屏阅读）\n趋势日常给人“只要拿住就行”的错觉，但真实执行中会持续面对回撤、新闻、滑点和情绪波动。只有把这些细节提前写进计划，趋势利润才不会在临盘中被一点点还给市场。今天把每笔持仓允许回撤区间先写清，执行稳定性明显提升。\n同时把减仓拆分为两步：先处理风险，再处理收益。这个顺序减少了“想赚更多”导致的犹豫。长期来看，流程化比单次完美持仓更重要。\n另外，今天把复盘笔记拆成三个层次：盘前预期、盘中事实、盘后解释。这个顺序有一个很重要的作用：把“事后合理化”剥离出去。很多时候，我们在盘后会把偶然事件解释成确定逻辑，时间久了会扭曲策略边界。把盘前预期单独写出来，可以直接对比现实偏差，防止自己被单次结果带偏。\n我还做了一个小实验：把每笔交易的截图按时间拼接，强迫自己按时间顺序回看，而不是挑选几笔盈利单反复看。这个方法会暴露很多细节，例如执行犹豫发生在哪些时间段、是否总在同一种结构里过度交易、以及止损后是否存在补偿性下单。连续一周这样做之后，执行质量通常会有明显改善。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-16/index.html#表格",
+    "href": "notes/2026/2026-03-16/index.html#表格",
+    "title": "2026-03-16 复盘：趋势日里的风险管理",
+    "section": "表格",
+    "text": "表格\n\n\n\n规则\n是否执行\n备注\n\n\n\n\n首次突破不追高\n是\n等待回踩入场\n\n\n加仓必须有结构\n是\n仅在二次回踩后\n\n\n单笔风险上限 0.5R\n是\n未超限\n\n\n尾盘新增仓位\n否\n保持纪律"
+  },
+  {
+    "objectID": "notes/2026/2026-03-16/index.html#图片",
+    "href": "notes/2026/2026-03-16/index.html#图片",
+    "title": "2026-03-16 复盘：趋势日里的风险管理",
+    "section": "图片",
+    "text": "图片\n\n\n\n周内收益柱状图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-14/index.html",
+    "href": "notes/2026/2026-03-14/index.html",
+    "title": "2026-03-14 交易日志：消息驱动日",
+    "section": "",
+    "text": "消息驱动日里，方向不难猜，难的是仓位与节奏。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-14/index.html#标题",
+    "href": "notes/2026/2026-03-14/index.html#标题",
+    "title": "2026-03-14 交易日志：消息驱动日",
+    "section": "",
+    "text": "消息驱动日里，方向不难猜，难的是仓位与节奏。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-14/index.html#正文",
+    "href": "notes/2026/2026-03-14/index.html#正文",
+    "title": "2026-03-14 交易日志：消息驱动日",
+    "section": "正文",
+    "text": "正文\n宏观数据前市场缩量整理。数据公布后第一波双向波动剧烈，来回扫流动性。今天最有效的方法是“观察第一波，做第二波”。\n\n清单\n\n数据前 10 分钟降杠杆\n第一波不追\n第二波有结构再进\n盘后回看盘口"
+  },
+  {
+    "objectID": "notes/2026/2026-03-14/index.html#表格",
+    "href": "notes/2026/2026-03-14/index.html#表格",
+    "title": "2026-03-14 交易日志：消息驱动日",
+    "section": "表格",
+    "text": "表格\n\n\n\n时段\n波动特征\n策略\n\n\n\n\n数据前\n缩量震荡\n等待\n\n\n数据后 5 分钟\n快速双向\n不追\n\n\n数据后 20 分钟\n方向明朗\n顺势"
+  },
+  {
+    "objectID": "notes/2026/2026-03-14/index.html#图片",
+    "href": "notes/2026/2026-03-14/index.html#图片",
+    "title": "2026-03-14 交易日志：消息驱动日",
+    "section": "图片",
+    "text": "图片\n\n\n\n执行流程图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-12/index.html",
+    "href": "notes/2026/2026-03-12/index.html",
+    "title": "2026-03-12 日志：回归计划",
+    "section": "",
+    "text": "当执行开始摇摆时，回到计划本身。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-12/index.html#标题",
+    "href": "notes/2026/2026-03-12/index.html#标题",
+    "title": "2026-03-12 日志：回归计划",
+    "section": "",
+    "text": "当执行开始摇摆时，回到计划本身。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-12/index.html#正文",
+    "href": "notes/2026/2026-03-12/index.html#正文",
+    "title": "2026-03-12 日志：回归计划",
+    "section": "正文",
+    "text": "正文\n今天将交易动作简化为四步：观察、计划、执行、复盘。减少“边看边改”后，临盘决策更稳定。每次进场前必须写一句交易理由。\n\n样例记录\n\n\n\n序号\n理由\n结果\n\n\n\n\n1\n区间下沿二次试探失败，做反转\n+0.7R\n\n\n2\n趋势延续但回撤不足，放弃\n0\n\n\n3\n午后回踩确认，顺势\n+0.4R\n\n\n\n\n\n长段落（测试滚动体验）\n日志页面不仅记录“做了什么”，更要回答“为什么这样做”。连续几天把触发条件写清后，会明显看到哪些动作是计划内、哪些是情绪驱动。长期稳定来自重复把正确动作做对，而不是某次神奇信号。最有价值的不是某天高收益，而是回看一周时能清楚看到同类环境下的决策一致性。\n如果一致性提高，曲线自然平滑；反之，即便短期盈利，也难以复制。这个页面就是为了把一致性可视化。\n今天还把“错误清单”写成了固定模板：\n\n\n\n错误类型\n触发场景\n当下感受\n正确动作\n\n\n\n\n追价\n突破后两根加速K\n害怕错过\n等第一次回踩\n\n\n抗单\n止损前犹豫\n不甘心\n机械执行止损\n\n\n过度交易\n连续两笔止损后\n想立刻扳回\n暂停 15 分钟\n\n\n\n把这张表固定放在日志里，有两个直接好处。第一，复盘时不再只盯收益曲线，而是能定位“错误发生的场景”；第二，第二天开盘前能快速提醒自己最容易犯的三类错误。交易系统真正需要优化的，往往不是信号本身，而是执行链条里最容易断开的那一环。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-12/index.html#图片",
+    "href": "notes/2026/2026-03-12/index.html#图片",
+    "title": "2026-03-12 日志：回归计划",
+    "section": "图片",
+    "text": "图片\n\n\n\n市场结构示意图"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Folio.Day",
+    "section": "",
+    "text": "日期\n\n\n\n标题\n\n\n\n\n\n\n\n\n2026年3月22日\n\n\n2026-03-22 复盘\n\n\n\n\n\n\n2026年3月21日\n\n\n2026-03-21 周复盘：结构优先\n\n\n\n\n\n\n2026年3月20日\n\n\n2026-03-20 日志：震荡日的耐心\n\n\n\n\n\n\n2026年3月19日\n\n\n2026-03-19 复盘：先收缩，再扩张\n\n\n\n\n\n\n2026年3月18日\n\n\n2026-03-18 交易日志：反转信号日\n\n\n\n\n\n\n2026年3月17日\n\n\n2026-03-17 日志：慢节奏也有优势\n\n\n\n\n\n\n2026年3月16日\n\n\n2026-03-16 复盘：趋势日里的风险管理\n\n\n\n\n\n\n2026年3月15日\n\n\n2026-03-15 周末总结：交易系统检查\n\n\n\n\n\n\n2026年3月14日\n\n\n2026-03-14 交易日志：消息驱动日\n\n\n\n\n\n\n2026年3月13日\n\n\n2026-03-13 复盘：交易区间内的选择\n\n\n\n\n\n\n2026年3月12日\n\n\n2026-03-12 日志：回归计划\n\n\n\n\n\n\n无匹配项\n 回到顶部"
+  },
+  {
+    "objectID": "notes/2026/2026-03-13/index.html",
+    "href": "notes/2026/2026-03-13/index.html",
+    "title": "2026-03-13 复盘：交易区间内的选择",
+    "section": "",
+    "text": "区间行情不奖励方向正确，只奖励位置正确。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-13/index.html#标题",
+    "href": "notes/2026/2026-03-13/index.html#标题",
+    "title": "2026-03-13 复盘：交易区间内的选择",
+    "section": "",
+    "text": "区间行情不奖励方向正确，只奖励位置正确。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-13/index.html#正文",
+    "href": "notes/2026/2026-03-13/index.html#正文",
+    "title": "2026-03-13 复盘：交易区间内的选择",
+    "section": "正文",
+    "text": "正文\n全天基本处于交易区间，中间位置参与性价比低。有效做法是只在区间边缘参与，并降低目标预期。中段信号再漂亮也要放弃。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-13/index.html#表格",
+    "href": "notes/2026/2026-03-13/index.html#表格",
+    "title": "2026-03-13 复盘：交易区间内的选择",
+    "section": "表格",
+    "text": "表格\n\n\n\n区域\n交易建议\n风险\n\n\n\n\n区间上沿\n只做反转\n假突破\n\n\n区间中段\n不交易\n随机噪音\n\n\n区间下沿\n只做反转\n连续下破"
+  },
+  {
+    "objectID": "notes/2026/2026-03-13/index.html#图片",
+    "href": "notes/2026/2026-03-13/index.html#图片",
+    "title": "2026-03-13 复盘：交易区间内的选择",
+    "section": "图片",
+    "text": "图片\n\n\n\n周内收益柱状图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-15/index.html",
+    "href": "notes/2026/2026-03-15/index.html",
+    "title": "2026-03-15 周末总结：交易系统检查",
+    "section": "",
+    "text": "系统稳定性来自可重复、可验证的细节。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-15/index.html#标题",
+    "href": "notes/2026/2026-03-15/index.html#标题",
+    "title": "2026-03-15 周末总结：交易系统检查",
+    "section": "",
+    "text": "系统稳定性来自可重复、可验证的细节。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-15/index.html#正文",
+    "href": "notes/2026/2026-03-15/index.html#正文",
+    "title": "2026-03-15 周末总结：交易系统检查",
+    "section": "正文",
+    "text": "正文\n周末不交易，做系统体检：\n\n数据完整性（缺失成交、时间异常）。\n策略是否偏离原假设。\n执行是否出现临场加戏。\n\n\n结构化检查\n\n\n\n检查项\n结果\n处理\n\n\n\n\n成交数据完整性\n通过\n无需补录\n\n\n时间格式一致性\n通过\n维持 ISO\n\n\n多币种统计\n通过\n分币种汇总\n\n\n复盘记录完整性\n待提升\n增加失败样本\n\n\n\n\n\n说明段\n今天把失败交易按“入场早、止损慢、离场急”分类。相比只看盈亏，这种分类更直接指向行为改进动作。日志系统的价值在于沉淀可复制的方法。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-15/index.html#图片",
+    "href": "notes/2026/2026-03-15/index.html#图片",
+    "title": "2026-03-15 周末总结：交易系统检查",
+    "section": "图片",
+    "text": "图片\n\n\n\n市场结构示意图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-17/index.html",
+    "href": "notes/2026/2026-03-17/index.html",
+    "title": "2026-03-17 日志：慢节奏也有优势",
+    "section": "",
+    "text": "慢节奏不是没机会，而是机会更贵。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-17/index.html#标题",
+    "href": "notes/2026/2026-03-17/index.html#标题",
+    "title": "2026-03-17 日志：慢节奏也有优势",
+    "section": "",
+    "text": "慢节奏不是没机会，而是机会更贵。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-17/index.html#正文",
+    "href": "notes/2026/2026-03-17/index.html#正文",
+    "title": "2026-03-17 日志：慢节奏也有优势",
+    "section": "正文",
+    "text": "正文\n全天波动率低于月均值。放弃看起来像机会的交易，比勉强参与更有价值。今天仅做两笔，净值波动更平滑。\n\n观察：高低点多次测试，方向确认更慢。\n执行：计划外交易降至 0，离场理由逐笔记录。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-17/index.html#表格",
+    "href": "notes/2026/2026-03-17/index.html#表格",
+    "title": "2026-03-17 日志：慢节奏也有优势",
+    "section": "表格",
+    "text": "表格\n\n\n\n项目\n数值\n\n\n\n\n交易笔数\n2\n\n\n胜率\n50%\n\n\n最大回撤\n0.4R\n\n\n当日净值变化\n+0.5R"
+  },
+  {
+    "objectID": "notes/2026/2026-03-17/index.html#图片",
+    "href": "notes/2026/2026-03-17/index.html#图片",
+    "title": "2026-03-17 日志：慢节奏也有优势",
+    "section": "图片",
+    "text": "图片\n\n\n\n执行流程图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html",
+    "href": "notes/2026/2026-03-19/index.html",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "",
+    "text": "先判断收缩还是扩张，再决定是否出手。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html#标题",
+    "href": "notes/2026/2026-03-19/index.html#标题",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "",
+    "text": "先判断收缩还是扩张，再决定是否出手。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html#正文",
+    "href": "notes/2026/2026-03-19/index.html#正文",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "正文",
+    "text": "正文\n早盘出现明显波动收缩，重叠区间较大，追随单容易被洗。午后出现第一轮扩张但延续不足，真正有优势的是扩张后的第一次回踩。\n\n\n\n\n\n\n注记\n\n\n\n今天最大的收获不是多赚一笔，而是少做三笔。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html#表格",
+    "href": "notes/2026/2026-03-19/index.html#表格",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "表格",
+    "text": "表格\n\n\n\n品种\n方向\n进场价\n出场价\n净收益\n\n\n\n\nEURUSD\nLONG\n1.1042\n1.1061\n0.8R\n\n\nXAUUSD\nSHORT\n2188.0\n2185.4\n0.6R\n\n\nNQ\nLONG\n18420\n18412\n-0.4R"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html#图片",
+    "href": "notes/2026/2026-03-19/index.html#图片",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "图片",
+    "text": "图片\n\n\n\n周内收益柱状图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-19/index.html#命令",
+    "href": "notes/2026/2026-03-19/index.html#命令",
+    "title": "2026-03-19 复盘：先收缩，再扩张",
+    "section": "命令",
+    "text": "命令\nmake import\nmake render"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html",
+    "href": "notes/2026/2026-03-21/index.html",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "",
+    "text": "本周核心从单边推进转向双向争夺，交易区间特征明显。\n\n结论：减少预测，增加验证。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html#标题摘要",
+    "href": "notes/2026/2026-03-21/index.html#标题摘要",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "",
+    "text": "本周核心从单边推进转向双向争夺，交易区间特征明显。\n\n结论：减少预测，增加验证。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html#正文",
+    "href": "notes/2026/2026-03-21/index.html#正文",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "正文",
+    "text": "正文\n周内三次上冲失败后，市场进入更清晰的区间结构。执行上把第一次信号改为第二次确认，虽然牺牲了部分利润，但显著减少了假突破止损。\n\n做得好的地方：止损后不反手、缩短交易窗口、记录触发结构。\n需要改进：尾盘追单冲动、盈利单移动止损不够机械。"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html#数据表格",
+    "href": "notes/2026/2026-03-21/index.html#数据表格",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "数据表格",
+    "text": "数据表格\n\n\n\n模块\n本周结果\n评价\n下周动作\n\n\n\n\n执行纪律\n7/10\n中上\n固定进场前检查\n\n\n信号筛选\n6/10\n一般\n只保留区间边缘\n\n\n风险控制\n8/10\n稳定\n维持单笔 0.5R\n\n\n复盘质量\n8/10\n稳定\n增加失败样本"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html#图片",
+    "href": "notes/2026/2026-03-21/index.html#图片",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "图片",
+    "text": "图片\n\n\n\n市场结构示意图"
+  },
+  {
+    "objectID": "notes/2026/2026-03-21/index.html#代码片段",
+    "href": "notes/2026/2026-03-21/index.html#代码片段",
+    "title": "2026-03-21 周复盘：结构优先",
+    "section": "代码片段",
+    "text": "代码片段\nSELECT symbol, COUNT(*) AS trades, SUM(profit + commission + swap + fee) AS net_pnl\nFROM positions\nWHERE substr(COALESCE(exit_time, entry_time), 1, 10) BETWEEN '2026-03-15' AND '2026-03-21'\nGROUP BY symbol\nORDER BY net_pnl DESC;"
+  }
+]
